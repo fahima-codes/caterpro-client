@@ -2,7 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import Link from "next/link";
-import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { toast } from "sonner";
 import { BrandLogo } from "./Logo";
 import { Button } from "../ui/button";
@@ -17,6 +17,32 @@ function XLogoIcon({ className }: { className?: string }) {
       aria-hidden="true"
     >
       <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  );
+}
+
+function InstagramLogoIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className} aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function FacebookLogoIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M14 8.2V6.8c0-.7.5-1.1 1.2-1.1H17V2h-2.8C11.2 2 10 4.1 10 6.5v1.7H7v4h3V22h4v-9.8h3l.5-4H14z" />
+    </svg>
+  );
+}
+
+function LinkedInLogoIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M5.3 3.5A2.3 2.3 0 1 1 5.3 8a2.3 2.3 0 0 1 0-4.5zM3.3 9.5h4v11h-4zm6.5 0h3.8v1.5h.1c.5-1 1.8-2.1 3.8-2.1 4.1 0 4.9 2.7 4.9 6.2v5.4h-4v-4.8c0-1.2 0-2.7-1.7-2.7s-2 1.3-2 2.6v4.9h-4z" />
     </svg>
   );
 }
@@ -63,7 +89,7 @@ export function Footer() {
                 aria-label="CaterPro on Instagram"
                 className="flex h-9 w-9 items-center justify-center rounded-lg border border-stone-800 bg-stone-900 text-stone-300 hover:border-amber-600 hover:text-white transition-colors"
               >
-                <Instagram className="h-4 w-4" />
+                <InstagramLogoIcon className="h-4 w-4" />
               </a>
               <a
                 href="https://facebook.com"
@@ -72,7 +98,7 @@ export function Footer() {
                 aria-label="CaterPro on Facebook"
                 className="flex h-9 w-9 items-center justify-center rounded-lg border border-stone-800 bg-stone-900 text-stone-300 hover:border-amber-600 hover:text-white transition-colors"
               >
-                <Facebook className="h-4 w-4" />
+                <FacebookLogoIcon className="h-4 w-4" />
               </a>
               <a
                 href="https://linkedin.com"
@@ -81,7 +107,7 @@ export function Footer() {
                 aria-label="CaterPro on LinkedIn"
                 className="flex h-9 w-9 items-center justify-center rounded-lg border border-stone-800 bg-stone-900 text-stone-300 hover:border-amber-600 hover:text-white transition-colors"
               >
-                <Linkedin className="h-4 w-4" />
+                <LinkedInLogoIcon className="h-4 w-4" />
               </a>
             </div>
           </div>

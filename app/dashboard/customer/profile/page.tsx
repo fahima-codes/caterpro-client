@@ -65,7 +65,7 @@ export default function CustomerProfilePage() {
   };
 
   return (
-    <AuthGuard allowedRoles={["customer", "admin", "manager"]}>
+    <AuthGuard allowedRoles={["customer"]}>
       <DashboardShell
         role="customer"
         title="Profile Settings"

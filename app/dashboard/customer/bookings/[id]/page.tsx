@@ -163,7 +163,7 @@ function CustomerBookingDetailsContent({ bookingId }: { bookingId: string }) {
     booking?.status === "Completed" && booking?.paymentStatus !== "Paid";
 
   return (
-    <AuthGuard allowedRoles={["customer", "admin", "manager"]}>
+    <AuthGuard allowedRoles={["customer"]}>
       <DashboardShell
         role="customer"
         title={booking ? `Booking ${booking.bookingCode}` : "Booking Details"}

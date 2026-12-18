@@ -3,8 +3,13 @@ import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { jwt } from "better-auth/plugins";
 import { MongoClient } from "mongodb";
 
-const mongoUri =
-  process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/caterpro";
+const mongoUri = process.env.MONGODB_URI;
+if (!mongoUri) {
+  throw new Error("MONGODB_URI is required. Add it to .env.local.");
+}
+if (!process.env.BETTER_AUTH_SECRET) {
+  throw new Error("BETTER_AUTH_SECRET is required. Add it to .env.local.");
+}
 const dbName = process.env.MONGODB_DB_NAME || "caterpro";
 const baseUrl = (
   process.env.BETTER_AUTH_URL ||
@@ -28,9 +33,7 @@ const db = client.db(dbName);
 
 export const auth = betterAuth({
   baseURL: baseUrl,
-  secret:
-    process.env.BETTER_AUTH_SECRET ||
-    "caterpro-dev-secret-change-in-production-min-32",
+  secret: process.env.BETTER_AUTH_SECRET,
   database: mongodbAdapter(db, {
     client,
     transaction: false,

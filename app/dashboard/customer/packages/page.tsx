@@ -63,7 +63,7 @@ export default function CustomerExplorePackagesPage() {
   };
 
   return (
-    <AuthGuard allowedRoles={["customer", "admin", "manager"]}>
+    <AuthGuard allowedRoles={["customer"]}>
       <DashboardShell
         role="customer"
         title="Explore Catering Packages"

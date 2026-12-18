@@ -42,7 +42,7 @@ export default function CustomerWishlistPage() {
   };
 
   return (
-    <AuthGuard allowedRoles={["customer", "admin", "manager"]}>
+    <AuthGuard allowedRoles={["customer"]}>
       <DashboardShell
         role="customer"
         title="Saved Catering Packages"

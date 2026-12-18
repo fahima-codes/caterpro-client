@@ -49,7 +49,7 @@ export default function CustomerOverviewPage() {
   const summary = data?.summary;
 
   return (
-    <AuthGuard allowedRoles={["customer", "admin", "manager"]}>
+    <AuthGuard allowedRoles={["customer"]}>
       <DashboardShell
         role="customer"
         title="Customer Dashboard"

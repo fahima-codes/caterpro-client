@@ -65,7 +65,7 @@ export default function CustomerBookingsPage() {
   };
 
   return (
-    <AuthGuard allowedRoles={["customer", "admin", "manager"]}>
+    <AuthGuard allowedRoles={["customer"]}>
       <DashboardShell
         role="customer"
         title="My Bookings & Payments"

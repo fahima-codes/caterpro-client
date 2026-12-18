@@ -48,3 +48,18 @@ GOOGLE_CLIENT_SECRET=...
 - `npm run build` — Build production bundle
 - `npm start` — Run production server
 - `npm run lint` — Run ESLint
+
+## Create the Admin Seed User
+
+Start the client, configure `MONGODB_URI` and `BETTER_AUTH_URL` in `.env.local`, then run:
+
+```bash
+npm run seed:admin
+```
+
+Defaults used by the seed script:
+
+- **Admin Email:** `admin@caterpro.com`
+- **Admin Password:** `CaterPro@Admin2026!`
+
+Override either value with `SEED_ADMIN_EMAIL` or `SEED_ADMIN_PASSWORD` before running the script.

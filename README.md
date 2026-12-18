@@ -2,7 +2,7 @@
 
 **CaterPro** is an online catering service management platform connecting event hosts (Customers) with verified catering studios (Catering Managers) under centralized platform governance (Admin). It eliminates fragmented quotation negotiations by offering transparent per-person package pricing, embedded course-by-course menus, live event progression tracking, **Pay-After-Service-Completion** via Stripe, and an AI-powered **CaterPro Assistant**.
 
-- **Live URL**: _Deploy on Vercel and update with your live production URL_
+- **Live URL**: _Pending deployment — deploy this application on Vercel and replace this value_
 - **Backend API**: Paired with `caterpro-server` (Express.js + TypeScript + MongoDB)
 
 ## Key Features

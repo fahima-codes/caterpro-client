@@ -10,6 +10,7 @@ import {
   CreditCard,
   Download,
   MapPin,
+  Pencil,
   Star,
   Users,
   Utensils,
@@ -46,6 +47,7 @@ function CustomerBookingDetailsContent({ bookingId }: { bookingId: string }) {
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState("");
   const [submittingReview, setSubmittingReview] = useState(false);
+  const [editingReview, setEditingReview] = useState(false);
 
   const loadBooking = useCallback(async () => {
     setLoading(true);
@@ -141,16 +143,24 @@ function CustomerBookingDetailsContent({ bookingId }: { bookingId: string }) {
     }
     setSubmittingReview(true);
     try {
-      await apiFetch("/api/reviews", {
-        method: "POST",
-        auth: true,
-        body: JSON.stringify({
-          bookingId: booking._id,
-          rating,
-          comment: comment.trim(),
-        }),
-      });
-      toast.success("Thank you for reviewing this catering service!");
+      await apiFetch(
+        booking.review ? `/api/reviews/${booking._id}` : "/api/reviews",
+        {
+          method: booking.review ? "PATCH" : "POST",
+          auth: true,
+          body: JSON.stringify({
+            bookingId: booking._id,
+            rating,
+            comment: comment.trim(),
+          }),
+        }
+      );
+      toast.success(
+        booking.review
+          ? "Your review has been updated"
+          : "Thank you for reviewing this catering service!"
+      );
+      setEditingReview(false);
       loadBooking();
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Could not submit review");
@@ -412,19 +422,88 @@ function CustomerBookingDetailsContent({ bookingId }: { bookingId: string }) {
                   Your Service Review
                 </h2>
                 {booking.review ? (
-                  <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50/50 p-4">
-                    <div className="flex items-center gap-1">
-                      {Array.from({ length: booking.review.rating }).map((_, idx) => (
-                        <Star
-                          key={idx}
-                          className="h-4 w-4 fill-amber-500 text-amber-500"
-                        />
-                      ))}
-                    </div>
-                    <p className="mt-2 text-sm text-stone-700">
-                      {booking.review.comment}
-                    </p>
-                  </div>
+                  <>
+                    {!editingReview && (
+                      <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50/50 p-4">
+                        <div className="flex items-center gap-1">
+                          {Array.from({ length: booking.review.rating }).map((_, idx) => (
+                            <Star
+                              key={idx}
+                              className="h-4 w-4 fill-amber-500 text-amber-500"
+                            />
+                          ))}
+                        </div>
+                        <p className="mt-2 text-sm text-stone-700">
+                          {booking.review.comment}
+                        </p>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="mt-3"
+                          onClick={() => {
+                            setRating(booking.review!.rating);
+                            setComment(booking.review!.comment);
+                            setEditingReview(true);
+                          }}
+                        >
+                          <Pencil className="h-3.5 w-3.5" />
+                          Edit Review
+                        </Button>
+                      </div>
+                    )}
+                    {editingReview && (
+                      <form onSubmit={handleSubmitReview} className="mt-4 space-y-4 max-w-xl">
+                        <div>
+                          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-stone-600">
+                            Rating
+                          </label>
+                          <div className="flex gap-2">
+                            {[1, 2, 3, 4, 5].map((star) => (
+                              <button
+                                key={star}
+                                type="button"
+                                onClick={() => setRating(star)}
+                                className="p-1 cursor-pointer"
+                              >
+                                <Star
+                                  className={`h-6 w-6 ${
+                                    star <= rating
+                                      ? "fill-amber-500 text-amber-500"
+                                      : "text-stone-300"
+                                  }`}
+                                />
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                        <div>
+                          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-stone-600">
+                            Share Your Experience
+                          </label>
+                          <Textarea
+                            rows={3}
+                            value={comment}
+                            onChange={(e) => setComment(e.target.value)}
+                            placeholder="How was the food quality, punctuality, and presentation?"
+                            required
+                          />
+                        </div>
+                        <div className="flex gap-2">
+                          <Button type="submit" variant="primary" isLoading={submittingReview}>
+                            Save Changes
+                          </Button>
+                          <Button
+                            type="button"
+                            variant="outline"
+                            onClick={() => setEditingReview(false)}
+                            disabled={submittingReview}
+                          >
+                            Cancel
+                          </Button>
+                        </div>
+                      </form>
+                    )}
+                  </>
                 ) : (
                   <form onSubmit={handleSubmitReview} className="mt-4 space-y-4 max-w-xl">
                     <div>

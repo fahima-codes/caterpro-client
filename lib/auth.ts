@@ -30,7 +30,7 @@ const client =
     maxPoolSize: 15,
   });
 
-if (process.env.NODE_ENV !== "production") {
+if (!isBuild) {
   globalForMongo.mongoClient = client;
 }
 

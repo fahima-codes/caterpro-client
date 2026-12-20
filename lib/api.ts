@@ -15,7 +15,7 @@ export function clearCachedJwt() {
   tokenFetchedAt = 0;
 }
 
-async function getBearerToken(forceRefresh = false): Promise<string | null> {
+async function getBearerToken(forceRefresh = false): Promise<string> {
   if (
     !forceRefresh &&
     cachedToken &&
@@ -24,17 +24,17 @@ async function getBearerToken(forceRefresh = false): Promise<string | null> {
     return cachedToken;
   }
 
-  try {
-    const res = await authClient.token();
-    if (res.data?.token) {
-      cachedToken = res.data.token;
-      tokenFetchedAt = Date.now();
-      return cachedToken;
-    }
-  } catch {
-    // Unauthenticated or token retrieval failed
+  const res = await authClient.token();
+  if (res.error) {
+    throw new ApiError(res.error.message || "Unable to retrieve authentication token.", 401);
   }
-  return null;
+  if (!res.data?.token) {
+    throw new ApiError("No authentication token was returned. Please sign in again.", 401);
+  }
+
+  cachedToken = res.data.token;
+  tokenFetchedAt = Date.now();
+  return cachedToken;
 }
 
 export class ApiError extends Error {
@@ -61,9 +61,7 @@ export async function apiFetch<T = unknown>(
 
   if (auth) {
     const token = await getBearerToken();
-    if (token) {
-      headers.set("Authorization", `Bearer ${token}`);
-    }
+    headers.set("Authorization", `Bearer ${token}`);
   }
 
   let response = await fetch(`${API_BASE}${path}`, {
